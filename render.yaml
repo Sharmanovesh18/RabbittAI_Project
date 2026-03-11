@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: sales-insight-backend
+    env: python
+    plan: standard
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.7
+      - key: PORT
+        value: 8000
+      - key: DEBUG
+        value: false
+      - key: ENVIRONMENT
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+        value: ${GEMINI_API_KEY}
+      - key: SMTP_SERVER
+        value: ${SMTP_SERVER}
+      - key: SMTP_PORT
+        value: 587
+      - key: SENDER_EMAIL
+        sync: false
+        value: ${SENDER_EMAIL}
+      - key: SENDER_PASSWORD
+        sync: false
+        value: ${SENDER_PASSWORD}
+      - key: FRONTEND_URL
+        value: https://your-vercel-app.vercel.app
+      - key: ALLOWED_ORIGINS
+        value: https://your-vercel-app.vercel.app
+
+databases:
+  - name: sales_insight_db
+    plan: standard
+    databaseName: sales_insight
